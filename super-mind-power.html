@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Invisible Stuck: What Nobody Told You</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#f6f3fc;color:#17262e;font:17px/1.65 Hind,system-ui,sans-serif}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:#f3b95f;z-index:5}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.15;margin:0}
+h1{font-size:clamp(40px,10vw,70px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(26px,5.4vw,34px);margin:0 0 12px}
+h3{font-size:19px;font-weight:700;margin-bottom:4px}
+.band{padding:56px 18px 24px;color:var(--ink)}
+.w{max-width:680px;margin:0 auto}
+.night{--ink:#17262e;--mute:#566870;--accent:#2d3a8c;--accent-ink:#fff;--panel:#fff;--line:#d9d3ea;--sel:#ece9fa;--note:#fbf1dc;--warm:#9a5f08;--tally-bg:#17262e;--tally-ink:#eef2f6;
+background:linear-gradient(180deg,#f6f3fc 0,#f1eff9 50%,#eef2f6 100%);padding-bottom:0}
+.horizon{height:90px;background:linear-gradient(180deg,#eef2f6 0,var(--daybg))}
+.day{--daybg:#eef2f6;--ink:#17262e;--mute:#566870;--accent:#0d6b6e;--accent-ink:#fff;--panel:#fff;--line:#d3dce2;--sel:#dff0f0;--note:#fbf1dc;--warm:#9a5f08;--tally-bg:#17262e;--tally-ink:#eef2f6;background:var(--daybg);padding-top:20px}
+.horizon{--daybg:#eef2f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .day,:root:not([data-theme="light"]) .horizon{--daybg:#121c22;--ink:#e6eef0;--mute:#9bb0b7;--accent:#4cc3c6;--accent-ink:#06282a;--panel:#1c2a32;--line:#2e3f48;--sel:#1b3a3d;--note:#2d2616;--warm:#f0b658;--tally-bg:#e6eef0;--tally-ink:#10191d}}
+:root[data-theme="dark"] .day,:root[data-theme="dark"] .horizon{--daybg:#121c22;--ink:#e6eef0;--mute:#9bb0b7;--accent:#4cc3c6;--accent-ink:#06282a;--panel:#1c2a32;--line:#2e3f48;--sel:#1b3a3d;--note:#2d2616;--warm:#f0b658;--tally-bg:#e6eef0;--tally-ink:#10191d}
+.dawn{--ink:#2a1f0a;--mute:#6b5733;--accent:#1b2450;--accent-ink:#ffe9c2;--panel:rgba(255,255,255,.65);--line:#d9b97a;--sel:#fff;--note:rgba(255,255,255,.6);--warm:#9a5a08;--tally-bg:#2a1f0a;--tally-ink:#ffe9c2;
+background:linear-gradient(180deg,#f6d9a8,#ffe9c2 40%,#fff3da);padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.hero{position:relative;margin-bottom:48px}
+.hero::before{content:"";position:absolute;right:-70px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(243,185,95,.38),rgba(243,185,95,0) 65%);pointer-events:none}
+.hero>*{position:relative}
+.sub{font:italic 500 clamp(20px,4.5vw,26px)/1.3 Newsreader,Georgia,serif;color:var(--accent);margin:12px 0 34px}
+.lede{color:var(--mute);margin:8px 0}
+.ch{display:block;margin-top:44px}
+.w>.ch:first-child{margin-top:0}
+.k{font:600 15px Hind,sans-serif;color:var(--warm);margin-bottom:6px}
+.ch.story{position:relative;margin:0;padding:4px 0 40px 28px;border-left:2px solid rgba(45,58,140,.3)}
+.ch.story::before{content:"";position:absolute;left:-8px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(45,58,140,.15)}
+.story p{font:500 20px/1.7 Newsreader,Georgia,serif;margin:0 0 16px}
+.story em{color:var(--mute)}
+.story ul.p{font:500 19px/1.6 Newsreader,Georgia,serif}
+.quote{font:italic 500 clamp(24px,5.4vw,31px)/1.3 Newsreader,Georgia,serif;color:var(--accent);margin:26px 0;padding-left:16px;border-left:4px solid var(--accent)}
+.note{background:var(--note);border-left:4px solid var(--warm);padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px}
+.card p{margin:4px 0 0}
+.row{display:grid;gap:12px;margin:14px 0}
+@media(min-width:620px){.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}}
+.tag{display:inline-block;font:600 13px Hind,sans-serif;background:var(--sel);color:var(--accent);border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.reasons{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.reasons button{width:100%;text-align:left;display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:inherit;color:var(--ink);cursor:pointer}
+.reasons button[aria-pressed="true"]{background:var(--sel);border-color:var(--accent)}
+.box{flex:0 0 22px;height:22px;margin-top:3px;border:2px solid var(--mute);border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--accent-ink)}
+[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(45,58,140,.18)}
+.day [aria-pressed="true"] .box{box-shadow:none}
+.reasons small{display:block;color:var(--mute);font-size:14px}
+.tally{margin-top:14px;background:var(--tally-bg);color:var(--tally-ink);border-radius:10px;padding:10px 14px;font-weight:600}
+.nose{display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.nose .l{font:700 34px Newsreader,serif;color:var(--accent);line-height:1}
+.nose div:not(.l){margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding:0;list-style:none}
+.chips button{font:500 15px Hind,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:0 16px}
+.faq summary{font:600 20px/1.35 Newsreader,Georgia,serif;cursor:pointer;list-style:none;padding:14px 28px 14px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font:500 26px Hind,sans-serif;color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.faq details p{margin:0 0 16px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.final{background:#1b2450;color:#eef0fb;border-radius:12px;padding:18px;margin:18px 0}
+.final h3{color:#ffd58a}
+.final b{color:#fff}
+ul.p,ol.p{margin:8px 0 0;padding-left:22px}
+ul.p li,ol.p li{margin-bottom:6px}
+@media(max-width:480px){.ch.story{padding-left:22px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="band night"><div class="w">
+<div class="hero">
+<h1>The Invisible Stuck: What Nobody Told You</h1>
+<p class="sub">Why Super Mind Power did not work<br><span style="font-size:.78em;color:var(--mute)">and why 80% of people get stuck after a certain point, between the ages of 35 and 45</span></p>
+<h2 style="font-size:24px">Be honest. Have you thought any of these lately?</h2>
+<p class="lede" style="margin-top:6px">Tap the ones that sound like you. Nobody else will see.</p>
+<ul class="reasons" id="qs"></ul>
+<div class="tally" id="qt" aria-live="polite">Nothing marked yet</div>
+<p class="lede" style="margin-top:16px">If even one of these hit home, keep reading. This page is for men between 30 and 45 who have put in the years and still feel something is missing. Others will find themselves here too. You are not weak, and you are not lazy. Nobody ever told you how the mind gets stuck. So here is the story of one man. See if you recognise him.</p>
+
+</div>
+<div class="ch story">
+<div class="k">Chapter 1</div><h2>Meet Suresh</h2>
+<p><em>Suresh is not a real person. But you have met him: at the office, at a family function, maybe even in the mirror.</em></p>
+<p>Suresh grew up in a small-town middle-class home. His father had a steady job with a fixed salary. His mother saved every rupee, and every expense was counted twice, especially school fees and tuition. They had little, but they gave him everything they could.</p>
+<h3 style="font-size:22px">What he got from his parents</h3>
+<ul class="p">
+<li><b>Education.</b> “Study well. Whatever it costs, we will manage.”</li>
+<li><b>One simple map.</b> Study, get a good job, work hard, and life will be set.</li>
+<li><b>Safety first.</b> Do not take risks. Keep the secure job. Do not try what may fail.</li>
+<li><b>Respect and discipline.</b> Obey elders. Do not argue.</li>
+<li><b>“What will people say?”</b> Protect the family name.</li>
+</ul>
+<p style="margin-top:16px"><b>What he did not get.</b> Nobody really listened to him. His father decided, and the family controlled his freedom. Nobody taught him how to understand his emotions, how to ask “what do I really want?”, or how to fail and try again. It was not his parents’ fault. They gave what they had been given.</p>
+<p>Suresh followed the map exactly. He never questioned it. Why would he? It was the only map anyone had given him.</p>
+</div>
+
+<div class="ch story">
+<div class="k">Chapter 2 · Version 1: Survive</div><h2>The first five years</h2>
+<p>His first job came with an EMI, a rented house and a boss who could take it all away. So Suresh kept his head down. He did what he was told. He feared mistakes. Every Sunday night his stomach tightened a little. His mind lived in survival mode, and in the beginning that is the right mode. It works.</p>
+<p><em>In mind terms: when you feel under threat, the mind picks obedience and safety over curiosity. This is Version 1, survive.</em></p>
+</div>
+
+<div class="ch story">
+<div class="k">Chapter 3 · Version 2: Sustain, Comfort, Growth</div><h2>The next ten years: collect and compare</h2>
+<p>Slowly, a new habit began. Suresh collected. A tip from a senior, a course from YouTube, a book, a WhatsApp forward. Soon he was updated on everything: social media, the stock market, world news, the latest movies. Sometimes he did it knowingly, sometimes not. His mind did cut, copy and paste. It joined the dots, did the analysis, made a neat story, with logic and equations to frame it. He compared himself with college friends and felt “I am doing fine.”</p>
+<p>Every new fact felt like progress. Every comparison felt like proof. That felt good. It worked for about ten years.</p>
+<p><em>In mind terms: the mind now has safety and comfort. What it does not yet have is growth, the third step. Suresh did not know that.</em></p>
+</div>
+
+<div class="ch story">
+<div class="k">Chapter 4 · Version 3: The untrained mind (stuck)</div><h2>Between 30 and 45: the invisible stuck</h2>
+<p>Then something changed, and Suresh could not say what. At first it was only inside. Nothing was wrong on paper. Salary, family, house, all fine.</p>
+<p>Slowly it came outside too. He was bored. He got irritated for small reasons. His mind was not engaged in anything. He craved something but did not know what. The old routine that once gave him a good feeling gave nothing now. He knew everything happening in the world, yet he felt low and empty. He began to hate his job.</p>
+<div class="quote">“I know this much. I am repeating. I am stuck.”</div>
+<p>The reason is simple. Since childhood he believed one path: study, school, then work hard. That is all he knew. Now the mind was asking for more, and he had nothing new to give it.</p>
+<p><em>In mind terms: an untrained mind stays in sustain and comfort and never reaches growth. Most middle-class people hit this somewhere between age 30 and 45, irrespective of the family they come from. It may be hitting you too. Does any of this sound familiar?</em></p>
+<div class="note"><b>80% of people are stuck because of invisible mind blocks.</b> You cannot see them, but you can feel them. Observe the stuck behaviour in your own life.</div>
+</div>
+
+</div></div>
+<div class="horizon"></div>
+<div class="band day"><div class="w">
+<div class="ch">
+<div class="k">Chapter 5</div><h2>Why his confidence went down</h2>
+<p>One night, Suresh sat alone and asked himself: what am I really missing? He found many small hungers. Which ones are yours? Tap the ones that are true.</p>
+<ul class="reasons" id="rs"></ul>
+<div class="tally" id="tally" aria-live="polite">0 of 11 reasons marked</div>
+<div class="note">Look closely. All eleven are the same hunger in different clothes: the mind is looking outside for what only you can give yourself, which is approval, safety, love and the feeling of being enough.</div>
+</div>
+
+<div class="ch">
+<div class="k">Chapter 6</div><h2>What is really going on inside your mind</h2>
+<p>Before you can fight your mind, it helps to know how it works. Here is the simple picture.</p>
+<h3>Every opinion passes through three filters</h3>
+<p>Every opinion you hold passed through these three filters before it reached you. You did not choose any of them.</p>
+<div class="row three">
+<div class="card"><h3>My view</h3><p>What I picked up from my own life.</p></div>
+<div class="card"><h3>Family</h3><p>The rules I grew up with.</p></div>
+<div class="card"><h3>Community</h3><p>What “everyone” around me believes.</p></div>
+</div>
+<h3>Three parts of the mind (a simple picture)</h3>
+<div class="row three">
+<div class="card"><span class="tag">Prefrontal cortex</span><p>The thinking part: analysis, chatter, what you know.</p></div>
+<div class="card"><span class="tag">Amygdala</span><p>The feeling part. When it gets loud, it hijacks your reasoning.</p></div>
+<div class="card"><span class="tag">Pineal gland</span><p>Linked to sleep and mood: melatonin and the happy chemicals.</p></div>
+</div>
+<h3>NOSE: what has to come out</h3>
+<p>NOSE is an easy way to remember what has to leave the mind.</p>
+<div class="card nose" style="margin-top:8px">
+<div class="l">N</div><div><b>Negative thinking and emotions</b><br>Sad, bad and hateful feelings. Let them come out instead of pressing them down.</div>
+<div class="l">O</div><div><b>Old patterns that no longer work</b><br>They may have worked in the past. Now they only keep you stuck, so remove them.</div>
+<div class="l">S</div><div><b>Scarcity mindset</b><br>Move it step by step towards an abundance mindset.</div>
+<div class="l">E</div><div><b>Expecting others to change</b><br>Wanting parents, siblings and close friends to change is not in your hands.</div>
+</div>
+</div>
+
+<div class="ch">
+<div class="k">Chapter 7</div><h2>How a stuck mind behaves: spot it in yourself</h2>
+<div class="row two">
+<div class="card"><h3>Where it gets stuck</h3>
+<ul class="p"><li>Waiting for parents, siblings and close friends to change. They will not.</li><li>Holding on to every label, comment and piece of advice people give you.</li><li>Wanting attention and an identity, and working hard to impress people.</li></ul></div>
+<div class="card"><h3>How its emotions run</h3>
+<ul class="p"><li>Chasing logic, theory and equations: “if I understand it fully, I will change.”</li><li>Chasing stories and connecting dots, building one more explanation.</li><li>Asking “what is the use of this?” before even trying.</li><li>Forming emotional bonds, good or bad, and then needing validation from them.</li></ul></div>
+</div>
+<h3>Why the mind is called Maya (illusion)</h3>
+<p>Maya means illusion. The mind makes its own trap look like normal life.</p>
+<div class="row three">
+<div class="card"><h3>Repetition</h3><p>The same routine, week after week.</p></div>
+<div class="card"><h3>Anxiety</h3><p>Worry, and the habits that grow around it.</p></div>
+<div class="card"><h3>Handing it over</h3><p>“God knows, God will take care, I do nothing.”</p></div>
+</div>
+</div>
+
+<div class="ch story">
+<div class="k">Chapter 8</div><h2>Suresh tries a program</h2>
+<p>One day Suresh joins a program. The first week feels wonderful. He wakes early, breathes deeply, writes in a journal. He tells his wife, “This time it will be different.”</p>
+<p>By week three, real change begins, and real change comes with pain. He has to say no to late-night scrolling. He has to face an old regret. An uncle says, “Why all this? You were fine before.” Nobody at home is doing it with him. Suresh feels like the odd man out.</p>
+<p>So he runs back to what is comfortable. He changes a little, for one month, maybe two. It was willpower, and willpower fades. A few missed days, and then the all-or-nothing thought: “I have failed. Forget it.” He quits, feels irritated, and never opens the program again. He is back with the 80%.</p>
+<div class="note"><b>The program did not fail.</b> What failed was his need, effort and desire, and his answer to “why do I want this?” Past failures, old regrets, no support and the discomfort of change pulled him back, and the 80% around him pulled harder. And how would he find the other 20%? Nobody had shown him.</div>
+<p>One more thing. These are matters of mind and emotion. There is no test and no evidence that one program works for everyone, so we cannot generalize about programs. Ask only: <b>where does this program work for me? Have I really changed?</b></p>
+</div>
+
+<div class="ch">
+<div class="k">Chapter 9</div><h2>Why people come into your life</h2>
+<p>Before you change, know this. People come into our life for one of four reasons:</p>
+<div class="row two">
+<div class="card"><h3>Need</h3><p>They need something from us.</p></div>
+<div class="card"><h3>Comfort</h3><p>What feels safe to them.</p></div>
+<div class="card"><h3>Desire</h3><p>They want to get something.</p></div>
+<div class="card"><h3>Profit</h3><p>They gain from the relationship.</p></div>
+</div>
+<h3 style="margin-top:18px">When you decide to change</h3>
+<p>This is not about blaming anyone. It is just how people are. So when you start to change, some of them lose their comfort, and they may push back, often without meaning to. That is why around 80% of people will not allow you to change. Expect that, and do not let it stop you.</p>
+<div class="final"><h3>Why most people never change</h3>
+<ul class="p"><li>They do not know where to change.</li><li>Fear of failure.</li><li>The effort, and not knowing when to start.</li><li>“Why do I need to fail?” So they stay stuck.</li><li>The feel-good factor of staying as they are.</li></ul>
+<p style="margin-top:12px"><b>The result: they die with the 80%.</b></p></div>
+</div>
+
+</div></div>
+<div class="band dawn"><div class="w">
+<div class="ch">
+<div class="k">Chapter 10</div><h2>Your move</h2>
+<p>Now the practical part. There are many programs, and none is magic. A program can help, but only if you work it through, and only if it fits you. Pick the one that matches the issue in front of you.</p>
+<ul class="chips" id="pg"></ul>
+<div class="card" id="pick" style="min-height:3.4em">Tap a program to choose it.</div>
+<div class="final"><h3>Do not wait for the crowd</h3>
+<p>About 80% of people stay stuck. If you keep asking around and comparing, you stay with the 80% and gain nothing. Choose one program, work it through, and use it to solve the issue in front of you. That is where the super power comes from.</p></div>
+<h3>A simple way to start</h3>
+<ol class="p">
+<li>Pick one program and give it 90 days. Do not switch in between.</li>
+<li>Expect the pain around weeks three to six. It means the change is real.</li>
+<li>Tell one person who will support you. You need one, not many.</li>
+<li>If you miss a day, restart the next day. Do not wait for Monday.</li>
+<li>Each night, write two lines: what I did, and how I felt. That is your evidence.</li>
+</ol>
+</div>
+
+<div class="ch">
+<div class="k">Chapter 11</div><h2>The real fight: the war within you</h2>
+<p>Maybe you have made a vision board once. Pictures of a house, a car, a holiday. It looks nice on the wall. But the greatest vision board is not on the wall. It is the picture of the person you will have to become, and you get there by fighting yourself.</p>
+<p>This is a war, and the enemy is inside you. It is your own views and ideas, the ones you picked up from your family, your community and your own past. They have been winning for years, because they know you better than anyone.</p>
+<div class="final"><h3>What you will have to fight</h3>
+<ul class="p">
+<li>“I know this much. This is how life is.”</li>
+<li>“I need people’s approval to feel okay.”</li>
+<li>“Comfort is safe. Change is risky.”</li>
+<li>“My family will never change, so why should I?”</li>
+<li>“I will start next month.”</li>
+</ul></div>
+<p>No one will clap for this war. No one will even see it. When an old view speaks, pause and ask: <b>is this true, or is it just old?</b> That one question, asked again and again, is the fight.</p>
+</div>
+
+<div class="ch">
+<div class="k">Chapter 12</div><h2>Why change is so tough</h2>
+<p>Nobody tells you this part. When change begins, it does not feel like winning. It feels like losing something you are used to. Here is what you will face, in the order it usually comes.</p>
+<div class="card"><h3>The first week</h3><p>You feel great. Everything seems possible, and you tell people, “This time it will be different.”</p></div>
+<div class="card"><h3>Weeks three to six</h3><p>Real change starts, and it hurts. You have to say no to old comforts, face old regrets and sit with discomfort.</p></div>
+<div class="card"><h3>The second month</h3><p>Nothing big has changed yet, and your mind asks, “Is this even working?”</p></div>
+<div class="card"><h3>All around you</h3><p>People who liked the old you pull you back. Nobody at home is doing it with you. You feel like the odd one out.</p></div>
+<div class="final"><h3>Why you quit</h3>
+<ul class="p">
+<li>The pain feels bigger than the comfort, so you run back to the comfort.</li>
+<li>You have no support, and you feel alone.</li>
+<li>After some time you see no benefit, so you decide it is not working.</li>
+<li>You miss a few days, and the all-or-nothing voice says, “I have failed. Forget it.”</li>
+<li>The 80% say, “Why all this? You were fine before.”</li>
+<li>You never knew your real <i>why</i>, so willpower was all you had, and willpower fades.</li>
+</ul></div>
+<p>Quitting is not weakness. It is the old mind winning a round. When the pain comes, do not say “this is not working.” Say, <b>“this is the part nobody told me about.”</b> Knowing it in advance is half the fight.</p>
+</div>
+
+<div class="ch">
+<div class="k">Chapter 13</div><h2>Questions people ask</h2>
+<p>You probably have doubts by now. Good. Doubting is normal. Tap any question for an honest answer.</p>
+<div class="faq">
+<details><summary>How long will it take?</summary><p>Nobody can honestly give you a date. It is different for every person, so be careful of anyone who promises one. Treat the first 90 days as a commitment, not a deadline. Small shifts often show up in weeks, and deeper change takes longer. Measure it with your two-line night notes, not with the calendar.</p></details>
+<details><summary>Is this change permanent?</summary><p>Not on its own. It is not a switch that stays on. Old patterns can return, especially when you are tired, stressed or alone. Lasting change is really a habit of coming back: you slip, you notice, you restart the next day. Over time the slips get shorter.</p></details>
+<details><summary>Won’t it get boring?</summary><p>Parts of it will. The middle weeks are repetitive. But there is a difference. Your old boredom was repeating without choosing. Now you repeat on purpose, towards something you want. Dull days are part of the road.</p></details>
+<details><summary>What if it does not work for me?</summary><p>It may not, at least not the first program. You are unique, so what suits your friend may not suit you. That is why knowing yourself comes first. If nothing moves after 90 honest days, change the method, not your belief in yourself.</p></details>
+<details><summary>What if I fail again?</summary><p>You probably will slip, at least once. A slip is not a failure. The all-or-nothing voice says one miss ruins everything. It does not. Start again the next day.</p></details>
+<details><summary>Am I too old to change?</summary><p>No. At 30, 40 or 45, the stuck feeling is often the mind asking for growth, the step that was missing. You are not late. You are at the point where the old map has run out.</p></details>
+<details><summary>What if my family does not support me?</summary><p>Expect less support than you hoped for, and do not wait for them to change. Find one person who understands. You do not need a big announcement. You can change quietly, and let your life show it.</p></details>
+</div>
+</div>
+
+<div class="ch">
+<div class="k">Conclusion</div><h2>So where does this leave you?</h2>
+<p>Look at what we do. We ask for more time. We look for someone to tell us “you are okay.” And then we stay where we are, with the 80%. “I am okay” is the most comfortable sentence in the world, and it is the one that keeps people stuck.</p>
+<p>A program will not work just like that. It is a tool, not a switch. And this is deep and personal, so please do not generalize. Every person is unique, and every person has different triggers. What worked for your friend may do nothing for you. What hurts you may not touch him.</p>
+<div class="card"><h3>So start by knowing yourself</h3>
+<ol class="p">
+<li>When do I feel most empty or low?</li>
+<li>What sets off my comparing and my anger?</li>
+<li>Whose approval am I still waiting for?</li>
+<li>Which old view do I repeat the most?</li>
+</ol></div>
+<div class="quote">Know yourself first. The program comes after.</div>
+</div>
+</div></div>
+<script>
+var R=[["Seeking emotional support from others",""],["Validation and people’s approval","“I am good” labelling, and craving it"],["Attention seeking","An identity crisis"],["Expecting pity","Self-pity"],["Wanting to be heard, known and seen",""],["Respect, dignity, name, fame, recognition","Wanting and craving them"],["Seeking love, care and support",""],["Seeking support and safety",""],["Tired and weak","Doing everything, all or nothing"],["The mind runs behind the past and future","Past: regrets, failures. Future: fear, “what if”, anxiety"],["Comparing, complaining, criticizing","Leaves the mind tired"]];
+var P=["Breathing","Meditation","Art of Living: Sudarshan Kriya","Isha: Inner Engineering","Emotional intelligence","Megha: Rewire Your Mind","Mitesh: Law of Attraction","WHDC: Life management","NLP: erase painful past memories","Subconscious mind","Visualizations","Belief systems","Living in the present"];
+var n=0,ul=document.getElementById("rs");
+R.forEach(function(r){var li=document.createElement("li"),b=document.createElement("button");b.setAttribute("aria-pressed","false");
+b.innerHTML='<span class="box" aria-hidden="true"></span><span>'+r[0]+(r[1]?'<small>'+r[1]+'</small>':'')+'</span>';
+b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector(".box").textContent=on?"✓":"";n+=on?1:-1;document.getElementById("tally").textContent=n+" of 11 reasons marked"};
+li.appendChild(b);ul.appendChild(li)});
+var pg=document.getElementById("pg");
+P.forEach(function(p){var li=document.createElement("li"),b=document.createElement("button");b.textContent=p;b.setAttribute("aria-pressed","false");
+b.onclick=function(){pg.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+document.getElementById("pick").innerHTML="<b>Your program: "+p+".</b> Stay with this one for 90 days before you look at another.";};
+li.appendChild(b);pg.appendChild(li)});
+var Q=["I don’t like my job anymore. Every Monday morning feels heavy.", "I know I want something more. I want to try something different. But I never actually start.", "I work hard, I do everything right, and still nothing really changes. It makes me angry.", "So many responsibilities have piled up since the family came. I feel stuck, and I don’t see a way out.", "I’m somewhere between 30 and 45, with years of experience. And I’m scared: what will the rest of my career and life look like?", "A friend of mine earns a crore a year. I don’t. Why him and not me?", "I’m single, and every night I feel empty. I look at people who seem to be enjoying life, and I compare. I’m not happy.", "I know what’s going on in the world: social media, the stock market, the news, the latest movies. I’m updated on everything. And I still feel low and empty. I can’t stand my job.", "My father never listened to me. My family controls so much of my life. I’m angry. What is my life even about?"];
+var qn=0,qu=document.getElementById("qs");
+Q.forEach(function(t){var li=document.createElement("li"),b=document.createElement("button");b.setAttribute("aria-pressed","false");
+b.innerHTML='<span class="box" aria-hidden="true"></span><span>'+t+'</span>';
+b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);b.querySelector(".box").textContent=on?"✓":"";qn+=on?1:-1;document.getElementById("qt").textContent=(qn?qn+" of 9 sound like me. You are not alone. Many people think exactly this at night.":"Nothing marked yet")};
+li.appendChild(b);qu.appendChild(li)});
+addEventListener("scroll",function(){var h=document.documentElement;document.getElementById("bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"});
+</script>
+</body>
+</html>
