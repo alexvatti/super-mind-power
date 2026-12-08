@@ -11,13 +11,13 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:#f6f3fc;color:#17262e;font:17px/1.65 Hind,system-ui,sans-serif}
-#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:#f3b95f;z-index:5}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:#f3b95f;z-index:5}
 h1,h2,h3{font-family:Newsreader,Georgia,serif;line-height:1.15;margin:0}
 h1{font-size:clamp(40px,10vw,70px);font-weight:700;letter-spacing:-.02em}
 h2{font-size:clamp(26px,5.4vw,34px);margin:0 0 12px}
 h3{font-size:19px;font-weight:700;margin-bottom:4px}
 .band{padding:56px 18px 24px;color:var(--ink)}
-.w{max-width:680px;margin:0 auto}
+.w{max-width:1120px;margin:0 auto}
 .night{--ink:#17262e;--mute:#566870;--accent:#2d3a8c;--accent-ink:#fff;--panel:#fff;--line:#d9d3ea;--sel:#ece9fa;--note:#fbf1dc;--warm:#9a5f08;--tally-bg:#17262e;--tally-ink:#eef2f6;
 background:linear-gradient(180deg,#f6f3fc 0,#f1eff9 50%,#eef2f6 100%);padding-bottom:0}
 .horizon{height:90px;background:linear-gradient(180deg,#eef2f6 0,var(--daybg))}
@@ -68,6 +68,39 @@ background:linear-gradient(180deg,#f6d9a8,#ffe9c2 40%,#fff3da);padding-bottom:ca
 .faq details[open] summary::after{content:"−"}
 .faq summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 .faq details p{margin:0 0 16px}
+.fable p{font:500 20px/1.7 Newsreader,Georgia,serif;margin:0 0 16px}
+.fable .final p{font:inherit}
+.hl{background:linear-gradient(transparent 62%,rgba(243,185,95,.6) 62%);padding:0 .06em}
+.hero h1{max-width:15ch}
+.hero .sub{max-width:36ch}
+.hero>.lede,.hero>h2{max-width:60ch}
+.ch>p{max-width:72ch}
+.ch>h2{max-width:28ch}
+.ch.story{max-width:860px}
+.ch.story>p{max-width:none}
+.k{display:inline-block;background:var(--sel);color:var(--accent);border-radius:999px;padding:2px 14px;font-size:14px}
+.reasons button{border-radius:16px;padding:16px 18px;transition:border-color .15s}
+.reasons button:hover{border-color:var(--accent)}
+.card{border-radius:14px;padding:18px 20px}
+.day .card,.dawn .card{border-top:3px solid var(--accent)}
+.row{gap:16px}
+.quote{background:var(--sel);border-radius:12px;border-left:6px solid var(--accent);padding:18px 22px}
+.final{border-radius:16px;padding:24px 26px}
+.faq{display:grid;gap:12px 16px;align-items:start}
+.faq details{margin:0}
+@media(min-width:820px){
+.reasons{grid-template-columns:1fr 1fr}
+.faq{grid-template-columns:1fr 1fr}
+.band{padding-left:32px;padding-right:32px}
+}
+@media(min-width:900px){
+body{font-size:18px}
+.story p{font-size:22px}
+.story ul.p{font-size:21px}
+.ch{margin-top:64px}
+.hero{margin-bottom:64px}
+.hero::before{width:380px;height:380px;right:0;top:-80px}
+}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .final{background:#1b2450;color:#eef0fb;border-radius:12px;padding:18px;margin:18px 0}
 .final h3{color:#ffd58a}
@@ -81,7 +114,7 @@ ul.p li,ol.p li{margin-bottom:6px}
 <div id="bar"></div>
 <div class="band night"><div class="w">
 <div class="hero">
-<h1>The Invisible Stuck: What Nobody Told You</h1>
+<h1>The <span class="hl">Invisible Stuck</span>: What Nobody Told You</h1>
 <p class="sub">Why Super Mind Power did not work<br><span style="font-size:.78em;color:var(--mute)">and why 80% of people get stuck after a certain point, between the ages of 35 and 45</span></p>
 <h2 style="font-size:24px">Be honest. Have you thought any of these lately?</h2>
 <p class="lede" style="margin-top:6px">Tap the ones that sound like you. Nobody else will see.</p>
@@ -273,6 +306,20 @@ ul.p li,ol.p li{margin-bottom:6px}
 <details><summary>Am I too old to change?</summary><p>No. At 30, 40 or 45, the stuck feeling is often the mind asking for growth, the step that was missing. You are not late. You are at the point where the old map has run out.</p></details>
 <details><summary>What if my family does not support me?</summary><p>Expect less support than you hoped for, and do not wait for them to change. Find one person who understands. You do not need a big announcement. You can change quietly, and let your life show it.</p></details>
 </div>
+</div>
+
+<div class="ch">
+<div class="k">Chapter 14</div><h2>Six morals to remember</h2>
+<p>If you remember nothing else from this page, remember these six.</p>
+<div class="row two">
+<div class="card"><h3>1. Your triggers once worked</h3><p>Your mind, emotions and beliefs were built on stories that once helped you. Each story fits only one situation. Check if it still fits today.</p></div>
+<div class="card"><h3>2. Do not go to extremes</h3><p>Do not obey every alarm in your mind. Do not ignore every alarm either. Stay in the middle.</p></div>
+<div class="card"><h3>3. Everything is experience</h3><p>Explore it and learn from it. Do not keep hurting yourself with old guilt and regret.</p></div>
+<div class="card"><h3>4. Do not label</h3><p>Do not label yourself, and do not label others. Everybody has their own logic.</p></div>
+<div class="card"><h3>5. Be light with your emotions</h3><p>Give your feelings their own time, then separate from them. That way you do not get exhausted.</p></div>
+<div class="card"><h3>6. It is okay to fail</h3><p>You do not have to prove yourself to everyone or chase praise and approval. Everybody has their own life. Balance the situation and leave the past. That is the super mind.</p></div>
+</div>
+<div class="quote">The mind always acts for your good. Your job is to check the cost.</div>
 </div>
 
 <div class="ch">
